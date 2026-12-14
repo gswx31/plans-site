@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>기획 모음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<style>
+:root { --bg: #f5f6f8; --card: #ffffff; --text: #191f28; --sub: #6b7684; --dim: #8b95a1; --line: #e5e8eb; --blue: #3182f6; --blue-bg: #e8f3ff; --green: #12a36b; --green-bg: #e6f8f0; --orange: #e67700; --orange-bg: #fff4e6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; letter-spacing: -0.01em; }
+a { color: var(--blue); text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 160px; }
+header.top { display: flex; align-items: center; gap: 10px; padding: 18px 0 8px; }
+header.top h1 { margin: 0; font-size: 22px; font-weight: 800; flex: 1; }
+header.top h1 a { color: var(--text); }
+.built { font-size: 12px; color: var(--dim); }
+.back { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--sub); padding: 6px 0; background: none; }
+h2.group { font-size: 15px; color: var(--sub); margin: 22px 2px 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.card { background: var(--card); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+.card h3 { margin: 0; font-size: 19px; font-weight: 800; }
+.card p { margin: 0; font-size: 14px; line-height: 1.55; color: #333d4b; }
+.chip { align-self: flex-start; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; background: var(--blue-bg); color: var(--blue); }
+.chip.hold { background: #f2f4f6; color: var(--sub); }
+.status { font-size: 13px; color: var(--sub); line-height: 1.5; }
+.decide { margin: 0; padding-left: 18px; font-size: 13px; color: #4e5968; line-height: 1.6; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.btn { font-size: 14px; font-weight: 700; border-radius: 12px; padding: 9px 14px; background: #f2f4f6; color: #333d4b; }
+.btn.pri { background: var(--blue); color: #fff; }
+.tabs { display: flex; gap: 6px; margin: 8px 0 14px; overflow-x: auto; }
+.tab { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 8px 14px; background: #fff; color: var(--sub); white-space: nowrap; }
+.tab.on { background: var(--text); color: #fff; }
+.doc { background: var(--card); border-radius: 18px; padding: 8px 20px 24px; font-size: 15px; line-height: 1.75; overflow-wrap: anywhere; }
+.doc h1 { font-size: 24px; margin: 18px 0 8px; }
+.doc h2 { font-size: 19px; margin: 28px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.doc h3 { font-size: 16px; margin: 20px 0 6px; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 13.5px; display: block; overflow-x: auto; }
+.doc th, .doc td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; text-align: left; }
+.doc th { background: #f9fafb; }
+.doc code { background: #f2f4f6; border-radius: 6px; padding: 1px 5px; font-size: 13px; }
+.doc pre { background: #f2f4f6; border-radius: 12px; padding: 12px; overflow-x: auto; }
+.doc pre code { background: none; padding: 0; }
+.doc blockquote { margin: 0; padding: 4px 14px; border-left: 3px solid var(--line); color: var(--sub); }
+.shots { display: flex; flex-wrap: wrap; gap: 16px; }
+.shot { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; color: #333d4b; }
+.frame { width: 234px; height: 506px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.1); cursor: zoom-in; }
+.frame iframe { width: 390px; height: 844px; border: 0; transform: scale(.6); transform-origin: 0 0; pointer-events: none; }
+.big { position: fixed; inset: 0; z-index: 30; background: rgba(15,18,25,.7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.big .holder { width: min(390px, 100%); aspect-ratio: 390 / 844; max-height: 100%; border-radius: 24px; overflow: hidden; background: #fff; position: relative; }
+.big iframe { width: 390px; height: 844px; border: 0; transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+.empty { color: var(--sub); font-size: 15px; padding: 20px 4px; }
+/* 잠금 화면 */
+.lock { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.lock form { width: min(360px, 100%); background: #fff; border-radius: 22px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+.lock h1 { margin: 0; font-size: 24px; }
+.lock p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.5; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; outline: none; width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+.err { color: #f04452; font-size: 14px; min-height: 20px; }
+/* 아이디어 보내기 */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(0,0,0,.06); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+.dock .in { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.dock .row { display: flex; gap: 8px; align-items: flex-end; }
+.dock textarea { min-height: 46px; max-height: 160px; resize: vertical; }
+.dock select { width: auto; max-width: 42%; padding: 10px 12px; font-size: 14px; }
+.dock .send { flex: none; height: 46px; padding: 0 18px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 800; }
+.dock .send:disabled { opacity: .45; }
+.dock .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub); gap: 8px; }
+.dock .toggle { background: none; color: var(--blue); font-weight: 700; font-size: 13px; padding: 0; }
+.sent { max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.idea { background: #f9fafb; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
+.idea .h { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; font-size: 12px; color: var(--dim); }
+.idea .st { font-weight: 700; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; }
+.st.pending, .st.forwarded { background: var(--orange-bg); color: var(--orange); }
+.st.done { background: var(--green-bg); color: var(--green); }
+.st.failed { background: #ffeeee; color: #f04452; }
+.idea .reply { margin-top: 6px; color: #333d4b; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="lock" class="lock" hidden>
+  <form id="lockForm">
+    <h1>기획 모음</h1>
+    <p>비밀번호를 넣으면 이 기기에서는 다음부터 바로 열려요.</p>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="비밀번호">
+    <div class="err" id="lockErr"></div>
+    <button class="btn pri" type="submit">열기</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="wrap">
+    <header class="top"><h1><a href="#/">기획 모음</a></h1><span class="built" id="built"></span></header>
+    <main id="view"></main>
+  </div>
+  <div class="dock">
+    <div class="in">
+      <div class="meta"><span id="dockMsg">아이디어를 남기면 몇 분 뒤 기획서에 반영되고 이 사이트도 새로 바뀌어요.</span><button class="toggle" id="sentToggle" type="button">보낸 것 보기</button></div>
+      <div class="sent" id="sent" hidden></div>
+      <form class="row" id="ideaForm">
+        <select id="ideaProject"></select>
+        <textarea id="ideaText" rows="1" maxlength="2000" placeholder="예: 앱 이름은 단톡방 결산으로 정할게"></textarea>
+        <button class="send" id="ideaSend" type="submit">보내기</button>
+      </form>
+    </div>
+  </div>
+</div>
+<div id="big" class="big" hidden><div class="holder"><iframe id="bigFrame" title="시안 크게 보기"></iframe></div></div>
+
+<script>
+'use strict';
+const WORKER = 'https://plans-ideas.gswx31.workers.dev';
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem('plans.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('plans.' + k, v); } catch {} }, del(k) { try { localStorage.removeItem('plans.' + k); } catch {} } };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let DATA = null, PASS = '';
+
+// data.enc: {salt, iv, ct} 를 비밀번호로 푼다(PBKDF2 25만 번 + AES-GCM)
+async function decrypt(enc, pass) {
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function open(pass) {
+  const r = await fetch('./data.enc?t=' + Date.now(), { cache: 'no-store' });
+  const enc = await r.json();
+  DATA = await decrypt(enc, pass);
+  PASS = pass;
+}
+async function boot() {
+  const saved = store.get('pass');
+  if (saved) { try { await open(saved); return start(); } catch { store.del('pass'); } }
+  $('lock').hidden = false; $('pass').focus();
+}
+$('lockForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('lockErr').textContent = '';
+  try { await open($('pass').value.trim()); store.set('pass', PASS); $('lock').hidden = true; start(); }
+  catch { $('lockErr').textContent = '비밀번호가 달라요.'; }
+});
+
+function start() {
+  $('app').hidden = false;
+  const t = new Date(DATA.built);
+  $('built').textContent = '마지막 반영 ' + t.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  $('ideaProject').innerHTML = DATA.projects.map((p) => `<option value="${esc(p.slug)}">${esc(p.name)}</option>`).concat('<option value="all">전체</option>').join('');
+  window.addEventListener('hashchange', route);
+  route();
+  loadSent();
+  setInterval(checkNewBuild, 60000);
+}
+
+function route() {
+  const m = location.hash.match(/^#\/p\/([\w-]+)(?:\/(\w+))?/);
+  if (m) showProject(m[1], m[2] || 'plan'); else showHome();
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  const groups = [...new Set(DATA.projects.map((p) => p.group))];
+  $('view').innerHTML = groups.map((g) => `<h2 class="group">${esc(g)}</h2><div class="cards">${DATA.projects.filter((p) => p.group === g).map(card).join('')}</div>`).join('');
+}
+function card(p) {
+  const hold = p.group !== '진행 중';
+  const btns = [p.plan ? `<a class="btn pri" href="#/p/${p.slug}/plan">기획서</a>` : '', p.mockups.length ? `<a class="btn" href="#/p/${p.slug}/shots">시안 ${p.mockups.length}장</a>` : '']
+    .concat(p.extras.map((x, i) => `<a class="btn" href="#/p/${p.slug}/x${i}">${esc(x.title)}</a>`)).join('');
+  return `<div class="card"><span class="chip ${hold ? 'hold' : ''}">${esc(p.group)}</span><h3>${esc(p.name)}</h3><p>${esc(p.oneLiner)}</p><div class="status">${esc(p.status)}</div>`
+    + (p.decisions.length ? `<ul class="decide">${p.decisions.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : '')
+    + `<div class="btns">${btns}</div></div>`;
+}
+
+function showProject(slug, tab) {
+  const p = DATA.projects.find((x) => x.slug === slug);
+  if (!p) return showHome();
+  $('ideaProject').value = slug;
+  const tabs = [p.plan ? ['plan', '기획서'] : null, p.mockups.length ? ['shots', `시안 ${p.mockups.length}장`] : null, ...p.extras.map((x, i) => ['x' + i, x.title])].filter(Boolean);
+  if (!tabs.some((t) => t[0] === tab) && tabs.length) tab = tabs[0][0];
+  let body = '';
+  if (tab === 'plan') body = `<article class="doc">${marked.parse(p.planMd || '')}</article>`;
+  else if (tab === 'shots') body = `<div class="shots">${p.mockups.map((s, i) => `<div class="shot"><div class="frame" data-i="${i}"><iframe loading="lazy" title="${esc(s.title)}"></iframe></div>${esc(s.title)}</div>`).join('')}</div>`;
+  else if (tab.startsWith('x')) body = `<article class="doc">${marked.parse(p.extras[+tab.slice(1)].md || '')}</article>`;
+  else body = '<div class="empty">아직 볼 것이 없어요.</div>';
+  $('view').innerHTML = `<button class="back" type="button" onclick="location.hash='#/'">‹ 목록</button><h2 style="margin:6px 0 2px;font-size:24px">${esc(p.name)}</h2><div class="status">${esc(p.status)}</div>`
+    + `<div class="tabs">${tabs.map(([k, n]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#/p/${slug}/${k}">${esc(n)}</a>`).join('')}</div>${body}`;
+  if (tab === 'shots') document.querySelectorAll('.frame').forEach((f) => {
+    const s = p.mockups[+f.dataset.i];
+    f.querySelector('iframe').srcdoc = s.html;
+    f.addEventListener('click', () => bigShot(s.html));
+  });
+}
+function bigShot(html) {
+  const holder = $('big').querySelector('.holder');
+  $('big').hidden = false;
+  const w = holder.clientWidth;
+  $('bigFrame').style.transform = `scale(${w / 390})`;
+  $('bigFrame').srcdoc = html;
+}
+$('big').addEventListener('click', () => { $('big').hidden = true; $('bigFrame').srcdoc = ''; });
+
+// 아이디어 보내기: 비밀번호를 아는 사람만 보낼 수 있다(워커가 확인)
+$('ideaText').addEventListener('input', (e) => { e.target.style.height = 'auto'; e.target.style.height = Math.min(160, e.target.scrollHeight) + 'px'; });
+$('ideaForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('ideaText').value.trim();
+  if (text.length < 2) return;
+  $('ideaSend').disabled = true;
+  try {
+    const r = await fetch(WORKER + '/idea', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pass: PASS, project: $('ideaProject').value, text }) });
+    if (!r.ok) throw new Error(String(r.status));
+    $('ideaText').value = ''; $('ideaText').style.height = '';
+    $('dockMsg').textContent = '받았어요. 보통 5~15분 안에 기획서에 반영되고, 아래 보낸 것에 답이 달려요.';
+    $('sent').hidden = false; $('sentToggle').textContent = '접기';
+    loadSent();
+  } catch (err) {
+    $('dockMsg').textContent = '못 보냈어요. 잠시 뒤에 다시 보내 주세요.';
+  } finally { $('ideaSend').disabled = false; }
+});
+$('sentToggle').addEventListener('click', () => { const s = $('sent'); s.hidden = !s.hidden; $('sentToggle').textContent = s.hidden ? '보낸 것 보기' : '접기'; if (!s.hidden) loadSent(); });
+const STATE = { pending: '기다리는 중', forwarded: '고치는 중', done: '반영됐어요', failed: '못 고쳤어요' };
+async function loadSent() {
+  try {
+    const r = await fetch(WORKER + '/ideas', { headers: { 'x-pass': PASS } });
+    if (!r.ok) return;
+    const rows = await r.json();
+    const name = (s) => (DATA.projects.find((p) => p.slug === s) || { name: '전체' }).name;
+    $('sent').innerHTML = rows.length ? rows.map((x) => `<div class="idea"><div class="h"><span class="st ${esc(x.state)}">${esc(STATE[x.state] || x.state)}</span><span>${esc(name(x.project))}</span><span>${new Date(x.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span></div>${esc(x.text)}${x.reply ? `<div class="reply">${esc(x.reply)}</div>` : ''}</div>`).join('') : '<div class="empty">아직 보낸 아이디어가 없어요.</div>';
+    if (rows.some((x) => x.state === 'pending' || x.state === 'forwarded')) setTimeout(loadSent, 30000);
+  } catch {}
+}
+// 새로 반영된 판이 올라오면 위에 알려 준다
+async function checkNewBuild() {
+  try {
+    const v = await (await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    if (v.built && v.built !== DATA.built) { await open(PASS); route(); $('built').textContent = '방금 새로 반영됐어요'; }
+  } catch {}
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+# 기획 모음 웹에서 보낸 아이디어를 5분마다 받아 비공개 저장소 gswx31/app-plans 의 inbox/ 에 넣는다.
+# 넣으면 app-plans 의 inbox.yml 이 Claude로 기획서를 고치고 이 사이트를 새로 올린다.
+# 이 저장소는 공개라 Actions 시간이 무료다. 비밀값: WORKER_KEY(아이디어 서버 키), APP_PLANS_KEY(app-plans 쓰기용 배포 키).
+name: 아이디어 넘기기
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: forward
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 기다리는 아이디어 받기
+        id: get
+        env:
+          WORKER_KEY: ${{ secrets.WORKER_KEY }}
+        run: |
+          curl -fsS -H "x-key: $WORKER_KEY" https://plans-ideas.gswx31.workers.dev/pending > pending.json
+          echo "n=$(jq length pending.json)" >> "$GITHUB_OUTPUT"
+
+      - name: app-plans 받은편지함에 넣기
+        if: steps.get.outputs.n != '0'
+        env:
+          APP_PLANS_KEY: ${{ secrets.APP_PLANS_KEY }}
+          WORKER_KEY: ${{ secrets.WORKER_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$APP_PLANS_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          git clone -q --depth 1 git@github.com:gswx31/app-plans.git src
+          cd src
+          mkdir -p inbox
+          jq -c '.[]' ../pending.json | while read -r row; do
+            id=$(jq -r .id <<< "$row")
+            case "$id" in *[!a-z0-9]*|'') continue ;; esac
+            printf '%s\n' "$row" > "inbox/$id.json"
+          done
+          git config user.name "plans-site[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inbox
+          git commit -q -m "웹 아이디어 받음"
+          git push -q origin HEAD
+          for f in inbox/*.json; do
+            id=$(jq -r .id "$f")
+            jq -n --arg id "$id" '{id: $id, state: "forwarded"}' | curl -fsS -X POST -H "x-key: $WORKER_KEY" -H 'content-type: application/json' --data @- https://plans-ideas.gswx31.workers.dev/mark > /dev/null
+          done
