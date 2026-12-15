@@ -14,11 +14,12 @@
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; letter-spacing: -0.01em; }
 a { color: var(--blue); text-decoration: none; }
 button { font: inherit; cursor: pointer; border: 0; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 160px; }
-header.top { display: flex; align-items: center; gap: 10px; padding: 18px 0 8px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 180px; }
+header.top { display: flex; align-items: center; gap: 10px; padding: 18px 0 8px; flex-wrap: wrap; }
 header.top h1 { margin: 0; font-size: 22px; font-weight: 800; flex: 1; }
 header.top h1 a { color: var(--text); }
 .built { font-size: 12px; color: var(--dim); }
+.inbox-link { font-size: 13px; font-weight: 700; border-radius: 999px; padding: 6px 12px; background: var(--text); color: #fff; }
 .back { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--sub); padding: 6px 0; background: none; }
 h2.group { font-size: 15px; color: var(--sub); margin: 22px 2px 10px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
@@ -30,8 +31,10 @@ h2.group { font-size: 15px; color: var(--sub); margin: 22px 2px 10px; }
 .status { font-size: 13px; color: var(--sub); line-height: 1.5; }
 .decide { margin: 0; padding-left: 18px; font-size: 13px; color: #4e5968; line-height: 1.6; }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
-.btn { font-size: 14px; font-weight: 700; border-radius: 12px; padding: 9px 14px; background: #f2f4f6; color: #333d4b; }
+.btn { font-size: 14px; font-weight: 700; border-radius: 12px; padding: 9px 14px; background: #f2f4f6; color: #333d4b; display: inline-block; }
 .btn.pri { background: var(--blue); color: #fff; }
+.btn.try { background: var(--green-bg); color: var(--green); }
+.btn:disabled { opacity: .5; cursor: default; }
 .tabs { display: flex; gap: 6px; margin: 8px 0 14px; overflow-x: auto; }
 .tab { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 8px 14px; background: #fff; color: var(--sub); white-space: nowrap; }
 .tab.on { background: var(--text); color: #fff; }
@@ -54,14 +57,24 @@ h2.group { font-size: 15px; color: var(--sub); margin: 22px 2px 10px; }
 .big .holder { width: min(390px, 100%); aspect-ratio: 390 / 844; max-height: 100%; border-radius: 24px; overflow: hidden; background: #fff; position: relative; }
 .big iframe { width: 390px; height: 844px; border: 0; transform-origin: 0 0; position: absolute; left: 0; top: 0; }
 .empty { color: var(--sub); font-size: 15px; padding: 20px 4px; }
-/* 잠금 화면 */
-.lock { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.lock form { width: min(360px, 100%); background: #fff; border-radius: 22px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
-.lock h1 { margin: 0; font-size: 24px; }
-.lock p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.5; }
+.loading { color: var(--sub); font-size: 15px; padding: 40px 4px; }
 input, select, textarea { font: inherit; font-size: 16px; color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; outline: none; width: 100%; }
 input:focus, select:focus, textarea:focus { border-color: var(--blue); }
-.err { color: #f04452; font-size: 14px; min-height: 20px; }
+/* 맨 아래 제작자 링크 */
+.foot { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.maker-link { background: none; color: var(--dim); font-size: 12px; padding: 4px 8px; }
+.maker-box { width: min(340px, 100%); display: flex; flex-direction: column; gap: 8px; }
+.maker-box .row { display: flex; gap: 8px; }
+.maker-box .row .btn { flex: none; }
+.err { color: #f04452; font-size: 13px; min-height: 18px; text-align: center; }
+/* 받은 아이디어(제작자) */
+.ideas { display: flex; flex-direction: column; gap: 10px; }
+.box { background: var(--card); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.55; }
+.box .h { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--dim); flex-wrap: wrap; }
+.box .body { white-space: pre-wrap; overflow-wrap: anywhere; color: #333d4b; }
+.box .note { font-size: 13px; color: #4e5968; background: #f9fafb; border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; }
+.box .reply { font-size: 13px; color: #4e5968; white-space: pre-wrap; }
+.box textarea { min-height: 80px; resize: vertical; font-size: 15px; }
 /* 아이디어 보내기 */
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); box-shadow: 0 -8px 30px rgba(0,0,0,.06); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
 .dock .in { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
@@ -71,40 +84,39 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); }
 .dock .send { flex: none; height: 46px; padding: 0 18px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 800; }
 .dock .send:disabled { opacity: .45; }
 .dock .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--sub); gap: 8px; }
-.dock .toggle { background: none; color: var(--blue); font-weight: 700; font-size: 13px; padding: 0; }
+.dock .toggle { background: none; color: var(--blue); font-weight: 700; font-size: 13px; padding: 0; flex: none; }
 .sent { max-height: 38vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 .idea { background: #f9fafb; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
 .idea .h { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; font-size: 12px; color: var(--dim); }
-.idea .st { font-weight: 700; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; }
-.st.pending, .st.forwarded { background: var(--orange-bg); color: var(--orange); }
+.idea .reply { margin-top: 6px; color: #333d4b; white-space: pre-wrap; }
+.st { font-weight: 700; border-radius: 999px; padding: 2px 8px; font-size: 11.5px; background: #f2f4f6; color: var(--sub); }
+.st.new, .st.pending { background: var(--blue-bg); color: var(--blue); }
+.st.approved, .st.forwarded { background: var(--orange-bg); color: var(--orange); }
 .st.done { background: var(--green-bg); color: var(--green); }
 .st.failed { background: #ffeeee; color: #f04452; }
-.idea .reply { margin-top: 6px; color: #333d4b; white-space: pre-wrap; }
 </style>
 </head>
 <body>
-<div id="lock" class="lock" hidden>
-  <form id="lockForm">
-    <h1>기획 모음</h1>
-    <p>비밀번호를 넣으면 이 기기에서는 다음부터 바로 열려요.</p>
-    <input id="pass" type="password" autocomplete="current-password" placeholder="비밀번호">
-    <div class="err" id="lockErr"></div>
-    <button class="btn pri" type="submit">열기</button>
-  </form>
-</div>
-
-<div id="app" hidden>
+<div id="app">
   <div class="wrap">
-    <header class="top"><h1><a href="#/">기획 모음</a></h1><span class="built" id="built"></span></header>
-    <main id="view"></main>
+    <header class="top"><h1><a href="#/">기획 모음</a></h1><a class="inbox-link" id="inboxLink" href="#/inbox" hidden>받은 아이디어</a><span class="built" id="built"></span></header>
+    <main id="view"><div class="loading">불러오는 중이에요.</div></main>
+    <div class="foot">
+      <button class="maker-link" id="makerLink" type="button">제작자</button>
+      <form class="maker-box" id="makerBox" hidden>
+        <div class="row" id="makerIn"><input id="makerPass" type="password" autocomplete="current-password" placeholder="제작자 키"><button class="btn pri" type="submit">넣기</button></div>
+        <div class="row" id="makerOut" hidden><button class="btn" id="makerForget" type="button">이 기기에서 키 지우기</button></div>
+        <p class="err" id="makerErr"></p>
+      </form>
+    </div>
   </div>
   <div class="dock">
     <div class="in">
-      <div class="meta"><span id="dockMsg">아이디어를 남기면 몇 분 뒤 기획서에 반영되고 이 사이트도 새로 바뀌어요.</span><button class="toggle" id="sentToggle" type="button">보낸 것 보기</button></div>
+      <div class="meta"><span id="dockMsg">아이디어를 남겨 주세요. 제작자가 읽고 반영할지 정해요.</span><button class="toggle" id="sentToggle" type="button" hidden>보낸 것 보기</button></div>
       <div class="sent" id="sent" hidden></div>
       <form class="row" id="ideaForm">
         <select id="ideaProject"></select>
-        <textarea id="ideaText" rows="1" maxlength="2000" placeholder="예: 앱 이름은 단톡방 결산으로 정할게"></textarea>
+        <textarea id="ideaText" rows="1" maxlength="2000" placeholder="예: 결산 카드에 우리 방 노래 추천도 있으면 좋겠어요"></textarea>
         <button class="send" id="ideaSend" type="submit">보내기</button>
       </form>
     </div>
@@ -114,50 +126,36 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); }
 
 <script>
 'use strict';
+// 12-15부터 보기와 아이디어 남기기는 누구나, 반영은 제작자가 고른 것만.
+// 남이 쓴 아이디어는 'new'로만 쌓이고, 제작자 키가 있는 기기의 '받은 아이디어'에서 반영하기를 눌러야 기획서 반영(Actions)으로 넘어간다.
+// 제작자 키는 localStorage 'plans.pass'(예전 사이트 비밀번호와 같은 이름이라 예전에 넣은 기기는 그대로 이어진다).
 const WORKER = 'https://plans-ideas.gswx31.workers.dev';
 const $ = (id) => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem('plans.' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('plans.' + k, v); } catch {} }, del(k) { try { localStorage.removeItem('plans.' + k); } catch {} } };
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-let DATA = null, PASS = '';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = (ms) => new Date(ms).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+let DATA = null;
+let PASS = store.get('pass') || '';
 
-// data.enc: {salt, iv, ct} 를 비밀번호로 푼다(PBKDF2 25만 번 + AES-GCM)
-async function decrypt(enc, pass) {
-  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-async function open(pass) {
-  const r = await fetch('./data.enc?t=' + Date.now(), { cache: 'no-store' });
-  const enc = await r.json();
-  DATA = await decrypt(enc, pass);
-  PASS = pass;
+async function load() {
+  const r = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+  DATA = await r.json();
 }
 async function boot() {
-  const saved = store.get('pass');
-  if (saved) { try { await open(saved); return start(); } catch { store.del('pass'); } }
-  $('lock').hidden = false; $('pass').focus();
-}
-$('lockForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  $('lockErr').textContent = '';
-  try { await open($('pass').value.trim()); store.set('pass', PASS); $('lock').hidden = true; start(); }
-  catch { $('lockErr').textContent = '비밀번호가 달라요.'; }
-});
-
-function start() {
-  $('app').hidden = false;
+  try { await load(); } catch { $('view').innerHTML = '<div class="empty">불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</div>'; return; }
   const t = new Date(DATA.built);
   $('built').textContent = '마지막 반영 ' + t.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   $('ideaProject').innerHTML = DATA.projects.map((p) => `<option value="${esc(p.slug)}">${esc(p.name)}</option>`).concat('<option value="all">전체</option>').join('');
   window.addEventListener('hashchange', route);
+  makerUi();
   route();
   loadSent();
+  inboxCount();
   setInterval(checkNewBuild, 60000);
 }
 
 function route() {
+  if (location.hash === '#/inbox') { showInbox(); window.scrollTo(0, 0); return; }
   const m = location.hash.match(/^#\/p\/([\w-]+)(?:\/(\w+))?/);
   if (m) showProject(m[1], m[2] || 'plan'); else showHome();
   window.scrollTo(0, 0);
@@ -167,10 +165,12 @@ function showHome() {
   const groups = [...new Set(DATA.projects.map((p) => p.group))];
   $('view').innerHTML = groups.map((g) => `<h2 class="group">${esc(g)}</h2><div class="cards">${DATA.projects.filter((p) => p.group === g).map(card).join('')}</div>`).join('');
 }
+// 시험판 열기: tryUrl이 있고 제작자 키가 있는 기기에서만(시험판은 누가 열든 원문이 올라가서 남에게 보이지 않게 한다)
+const tryBtn = (p) => (p.tryUrl && PASS && /^https:\/\//.test(p.tryUrl) ? `<a class="btn try" href="${esc(p.tryUrl)}" target="_blank" rel="noopener noreferrer">시험판 열기</a>` : '');
 function card(p) {
   const hold = p.group !== '진행 중';
   const btns = [p.plan ? `<a class="btn pri" href="#/p/${p.slug}/plan">기획서</a>` : '', p.mockups.length ? `<a class="btn" href="#/p/${p.slug}/shots">시안 ${p.mockups.length}장</a>` : '']
-    .concat(p.extras.map((x, i) => `<a class="btn" href="#/p/${p.slug}/x${i}">${esc(x.title)}</a>`)).join('');
+    .concat(p.extras.map((x, i) => `<a class="btn" href="#/p/${p.slug}/x${i}">${esc(x.title)}</a>`), tryBtn(p)).join('');
   return `<div class="card"><span class="chip ${hold ? 'hold' : ''}">${esc(p.group)}</span><h3>${esc(p.name)}</h3><p>${esc(p.oneLiner)}</p><div class="status">${esc(p.status)}</div>`
     + (p.decisions.length ? `<ul class="decide">${p.decisions.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : '')
     + `<div class="btns">${btns}</div></div>`;
@@ -187,7 +187,8 @@ function showProject(slug, tab) {
   else if (tab === 'shots') body = `<div class="shots">${p.mockups.map((s, i) => `<div class="shot"><div class="frame" data-i="${i}"><iframe loading="lazy" title="${esc(s.title)}"></iframe></div>${esc(s.title)}</div>`).join('')}</div>`;
   else if (tab.startsWith('x')) body = `<article class="doc">${marked.parse(p.extras[+tab.slice(1)].md || '')}</article>`;
   else body = '<div class="empty">아직 볼 것이 없어요.</div>';
-  $('view').innerHTML = `<button class="back" type="button" onclick="location.hash='#/'">‹ 목록</button><h2 style="margin:6px 0 2px;font-size:24px">${esc(p.name)}</h2><div class="status">${esc(p.status)}</div>`
+  const tryRow = tryBtn(p) ? `<div class="btns" style="margin:8px 0 2px">${tryBtn(p)}</div>` : '';
+  $('view').innerHTML = `<button class="back" type="button" onclick="location.hash='#/'">‹ 목록</button><h2 style="margin:6px 0 2px;font-size:24px">${esc(p.name)}</h2><div class="status">${esc(p.status)}</div>${tryRow}`
     + `<div class="tabs">${tabs.map(([k, n]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#/p/${slug}/${k}">${esc(n)}</a>`).join('')}</div>${body}`;
   if (tab === 'shots') document.querySelectorAll('.frame').forEach((f) => {
     const s = p.mockups[+f.dataset.i];
@@ -204,41 +205,161 @@ function bigShot(html) {
 }
 $('big').addEventListener('click', () => { $('big').hidden = true; $('bigFrame').srcdoc = ''; });
 
-// 아이디어 보내기: 비밀번호를 아는 사람만 보낼 수 있다(워커가 확인)
+const projName = (s) => ((DATA && DATA.projects.find((p) => p.slug === s)) || { name: '전체' }).name;
+
+// ---------- 아이디어 보내기(누구나) ----------
+// 보낸 사람은 자기가 보낸 것만 본다: 보낸 id와 글을 이 기기 localStorage 'plans.sent'에 두고, 상태와 답만 워커에서 받는다.
+const SENT_MAX = 30;
+const MINE_STATE = { new: '읽기 전', pending: '읽기 전', approved: '반영하는 중', forwarded: '반영하는 중', done: '반영됐어요', failed: '못 고쳤어요', dismissed: '이번엔 넘겼어요' };
+function sentList() { try { const a = JSON.parse(store.get('sent') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
 $('ideaText').addEventListener('input', (e) => { e.target.style.height = 'auto'; e.target.style.height = Math.min(160, e.target.scrollHeight) + 'px'; });
 $('ideaForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = $('ideaText').value.trim();
-  if (text.length < 2) return;
+  if (text.length < 2) { $('dockMsg').textContent = '두 글자 넘게 써 주세요.'; return; }
   $('ideaSend').disabled = true;
   try {
-    const r = await fetch(WORKER + '/idea', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pass: PASS, project: $('ideaProject').value, text }) });
+    const project = $('ideaProject').value;
+    const r = await fetch(WORKER + '/idea', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ project, text }) });
+    if (r.status === 429) { $('dockMsg').textContent = '오늘은 더 보낼 수 없어요. 내일 다시 보내 주세요.'; return; }
     if (!r.ok) throw new Error(String(r.status));
+    const { id } = await r.json();
+    store.set('sent', JSON.stringify([{ id, project, text, at: Date.now() }].concat(sentList()).slice(0, SENT_MAX)));
     $('ideaText').value = ''; $('ideaText').style.height = '';
-    $('dockMsg').textContent = '받았어요. 보통 5~15분 안에 기획서에 반영되고, 아래 보낸 것에 답이 달려요.';
-    $('sent').hidden = false; $('sentToggle').textContent = '접기';
+    $('dockMsg').textContent = '보냈어요. 제작자가 읽고 반영할지 정해요';
     loadSent();
+    if (PASS && location.hash === '#/inbox') showInbox();
   } catch (err) {
     $('dockMsg').textContent = '못 보냈어요. 잠시 뒤에 다시 보내 주세요.';
   } finally { $('ideaSend').disabled = false; }
 });
 $('sentToggle').addEventListener('click', () => { const s = $('sent'); s.hidden = !s.hidden; $('sentToggle').textContent = s.hidden ? '보낸 것 보기' : '접기'; if (!s.hidden) loadSent(); });
-const STATE = { pending: '기다리는 중', forwarded: '고치는 중', done: '반영됐어요', failed: '못 고쳤어요' };
+let sentTimer = 0;
 async function loadSent() {
+  clearTimeout(sentTimer);
+  const list = sentList();
+  $('sentToggle').hidden = !list.length;
+  if (!list.length) return;
+  let st = {};
+  try {
+    const r = await fetch(WORKER + '/ideas/mine?ids=' + encodeURIComponent(list.map((x) => x.id).join(',')));
+    if (r.ok) (await r.json()).forEach((x) => { st[x.id] = x; });
+  } catch {}
+  $('sent').innerHTML = list.map((x) => {
+    const s = st[x.id] || {};
+    const state = s.state || 'new';
+    return `<div class="idea"><div class="h"><span class="st ${esc(state)}">${esc(MINE_STATE[state] || state)}</span><span>${esc(projName(x.project))}</span><span>${esc(when(x.at))}</span></div>${esc(x.text)}${s.reply ? `<div class="reply">${esc(s.reply)}</div>` : ''}</div>`;
+  }).join('');
+  if (list.some((x) => st[x.id] && ['approved', 'forwarded'].includes(st[x.id].state))) sentTimer = setTimeout(loadSent, 30000);
+}
+
+// ---------- 제작자 키 ----------
+async function passWorks(p) {
+  const r = await fetch(WORKER + '/ideas', { headers: { 'x-pass': p } });
+  if (r.status === 403) return false;
+  if (!r.ok) throw new Error(String(r.status));
+  return true;
+}
+function makerUi() {
+  $('inboxLink').hidden = !PASS;
+  $('makerIn').hidden = !!PASS;
+  $('makerOut').hidden = !PASS;
+}
+function dropPass(msg) {
+  store.del('pass');
+  PASS = '';
+  makerUi();
+  $('makerErr').textContent = msg || '';
+  if (location.hash === '#/inbox') location.hash = '#/';
+  else route();
+}
+$('makerLink').addEventListener('click', () => { const b = $('makerBox'); b.hidden = !b.hidden; $('makerErr').textContent = ''; if (!b.hidden && !PASS) $('makerPass').focus(); });
+$('makerBox').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const p = $('makerPass').value.trim();
+  if (!p) return;
+  $('makerErr').textContent = '';
+  try {
+    if (!(await passWorks(p))) { $('makerErr').textContent = '키가 달라요.'; return; }
+    PASS = p; store.set('pass', p); $('makerPass').value = '';
+    makerUi(); $('makerBox').hidden = true;
+    location.hash = '#/inbox';
+    route();
+  } catch { $('makerErr').textContent = '확인하지 못했어요. 잠시 뒤에 다시 넣어 주세요.'; }
+});
+$('makerForget').addEventListener('click', () => { dropPass(''); $('makerBox').hidden = true; });
+
+// ---------- 받은 아이디어(제작자만) ----------
+// 맨 위 '받은 아이디어' 단추에 새로 온 수를 붙인다(키가 맞지 않으면 지운다)
+async function inboxCount() {
+  if (!PASS) return;
   try {
     const r = await fetch(WORKER + '/ideas', { headers: { 'x-pass': PASS } });
+    if (r.status === 403) { dropPass(''); return; }
     if (!r.ok) return;
-    const rows = await r.json();
-    const name = (s) => (DATA.projects.find((p) => p.slug === s) || { name: '전체' }).name;
-    $('sent').innerHTML = rows.length ? rows.map((x) => `<div class="idea"><div class="h"><span class="st ${esc(x.state)}">${esc(STATE[x.state] || x.state)}</span><span>${esc(name(x.project))}</span><span>${new Date(x.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span></div>${esc(x.text)}${x.reply ? `<div class="reply">${esc(x.reply)}</div>` : ''}</div>`).join('') : '<div class="empty">아직 보낸 아이디어가 없어요.</div>';
-    if (rows.some((x) => x.state === 'pending' || x.state === 'forwarded')) setTimeout(loadSent, 30000);
+    const n = (await r.json()).filter((x) => x.state === 'new' || x.state === 'pending').length;
+    $('inboxLink').textContent = n ? `받은 아이디어 ${n}` : '받은 아이디어';
   } catch {}
 }
-// 새로 반영된 판이 올라오면 위에 알려 준다
+// 반영하기: 지시를 적으면(비워 두면 아이디어 그대로) 'approved'가 되어 5분 안에 Actions가 기획서에 반영한다. 넘기기: 반영하지 않는다.
+const BOX_STATE = { new: '새로 옴', pending: '새로 옴', approved: '반영 기다림', forwarded: '반영하는 중', done: '반영됨', failed: '못 고침', dismissed: '넘김' };
+let IDEAS = [];
+async function showInbox() {
+  if (!PASS) { location.hash = '#/'; return; }
+  $('view').innerHTML = '<button class="back" type="button" onclick="location.hash=\'#/\'">‹ 목록</button><h2 style="margin:6px 0 12px;font-size:24px">받은 아이디어</h2><div class="ideas" id="ideas"><div class="loading">불러오는 중이에요.</div></div>';
+  try {
+    const r = await fetch(WORKER + '/ideas', { headers: { 'x-pass': PASS } });
+    if (r.status === 403) { dropPass('저장한 키가 맞지 않아요. 다시 넣어 주세요.'); $('makerBox').hidden = false; return; }
+    if (!r.ok) throw new Error(String(r.status));
+    IDEAS = await r.json();
+  } catch { $('ideas').innerHTML = '<div class="empty">불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</div>'; return; }
+  const fresh = (x) => x.state === 'new' || x.state === 'pending';
+  IDEAS.sort((a, b) => (fresh(b) - fresh(a)) || (b.at - a.at));
+  const n = IDEAS.filter(fresh).length;
+  $('inboxLink').textContent = n ? `받은 아이디어 ${n}` : '받은 아이디어';
+  $('ideas').innerHTML = IDEAS.length ? IDEAS.map(ideaBox).join('') : '<div class="empty">아직 받은 아이디어가 없어요.</div>';
+}
+function ideaBox(x) {
+  const canApprove = ['new', 'pending', 'dismissed', 'failed'].includes(x.state);
+  const canDismiss = ['new', 'pending', 'approved'].includes(x.state);
+  return `<div class="box" data-id="${esc(x.id)}"><div class="h"><span class="st ${esc(x.state)}">${esc(BOX_STATE[x.state] || x.state)}</span><span>${esc(projName(x.project))}</span><span>${esc(when(x.at))}</span></div>`
+    + `<div class="body">${esc(x.text)}</div>`
+    + (x.note ? `<div class="note">제작자 지시: ${esc(x.note)}</div>` : '')
+    + (x.reply ? `<div class="reply">${esc(x.reply)}</div>` : '')
+    + `<div class="direct" hidden><textarea maxlength="2000" placeholder="어떻게 반영할까요? 비워 두면 아이디어 그대로 반영해요"></textarea><div class="btns"><button class="btn pri" type="button" data-act="go">반영 시작</button><button class="btn" type="button" data-act="cancel">취소</button></div></div>`
+    + ((canApprove || canDismiss) ? `<div class="btns acts">${canApprove ? '<button class="btn pri" type="button" data-act="approve">반영하기</button>' : ''}${canDismiss ? '<button class="btn" type="button" data-act="dismiss">넘기기</button>' : ''}</div>` : '')
+    + '</div>';
+}
+async function review(id, action, note) {
+  const r = await fetch(WORKER + '/review', { method: 'POST', headers: { 'content-type': 'application/json', 'x-pass': PASS }, body: JSON.stringify({ id, action, note }) });
+  if (r.status === 403) { dropPass('저장한 키가 맞지 않아요. 다시 넣어 주세요.'); $('makerBox').hidden = false; throw new Error('pass'); }
+  if (!r.ok) throw new Error(String(r.status));
+}
+$('view').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const box = b.closest('.box');
+  if (!box) return;
+  const id = box.dataset.id, act = b.dataset.act;
+  const direct = box.querySelector('.direct'), acts = box.querySelector('.acts');
+  if (act === 'approve') { direct.hidden = false; if (acts) acts.hidden = true; direct.querySelector('textarea').focus(); return; }
+  if (act === 'cancel') { direct.hidden = true; if (acts) acts.hidden = false; return; }
+  b.disabled = true;
+  try {
+    if (act === 'go') await review(id, 'approve', direct.querySelector('textarea').value.trim());
+    else if (act === 'dismiss') await review(id, 'dismiss');
+    showInbox();
+  } catch (err) {
+    if (err.message !== 'pass') alert('바꾸지 못했어요. 잠시 뒤에 다시 눌러 주세요.');
+    b.disabled = false;
+  }
+});
+
+// 새로 반영된 판이 올라오면 다시 불러온다
 async function checkNewBuild() {
   try {
     const v = await (await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })).json();
-    if (v.built && v.built !== DATA.built) { await open(PASS); route(); $('built').textContent = '방금 새로 반영됐어요'; }
+    if (v.built && v.built !== DATA.built) { await load(); if (location.hash !== '#/inbox') route(); $('built').textContent = '방금 새로 반영됐어요'; }
   } catch {}
 }
 boot();
